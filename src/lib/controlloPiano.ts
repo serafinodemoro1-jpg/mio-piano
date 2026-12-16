@@ -11,13 +11,14 @@ export function controllaPasto(pasto: string, tipo: string, settimana: GiornoPia
   if (extra) return extra;
 
   if (tipo === 'pranzo' || tipo === 'cena') {
+    const senzaFesa = t.replace(/fesa(\s+di)?\s+tacchino/g, '');
     const haCarbo = /past|ris|farr|orz|quino|patat|pan|cous|bulgur|aven|migli|polent|gallet|segale|saracen/.test(t);
     const haVerd = /verdur|insalat|ortagg|zucchin|carot|finocch|pomodor|peperon|spinac|broccol|passat|minestron|crud/.test(t);
     const protTrovate = [
       /pesc|orat|branzin|merluzz|sgombr|alic|sardin|salmon|tonn/.test(t),
       /ceci|lenticch|fagiol|pisell|fave|legum/.test(t),
       /uov|frittat|album/.test(t),
-      /poll|tacchin|carn|manz|vitell|maial/.test(t),
+      /poll|tacchin|carn|manz|vitell|maial/.test(senzaFesa),
       /formagg|ricott|primo sale|feta|mozzarell|parmigian|pecorin/.test(t),
       /bresaol|fesa|prosciutt|affettat|salum/.test(t),
     ].filter(Boolean).length;
