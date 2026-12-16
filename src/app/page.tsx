@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { creaSettimana, rigeneraGiorno, labelGiorno, GiornoPiano } from '../lib/datiPiano';
+import { creaSettimana, rigeneraGiorno, GiornoPiano } from '../lib/datiPiano';
 import { controllaPasto } from '../lib/controlloPiano';
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
     setPiano(piano.map((g, idx) => (idx === i ? { ...g, [k]: v } : g)));
 
   const wa = () => {
-    const t = piano.map((g, i) => '*' + labelGiorno(i).toUpperCase() + '*\n• Col: ' + g.colazione + '\n• Spunt: ' + g.spuntino + '\n• Pranzo: ' + g.pranzo + '\n• Merenda: ' + g.merenda + '\n• Cena: ' + g.cena).join('\n\n');
+    const t = piano.map(g => '*' + g.giorno.toUpperCase() + '*\n• Col: ' + g.colazione + '\n• Spunt: ' + g.spuntino + '\n• Pranzo: ' + g.pranzo + '\n• Merenda: ' + g.merenda + '\n• Cena: ' + g.cena).join('\n\n');
     window.location.href = 'whatsapp://send?text=' + encodeURIComponent('📅 *PIANO SETTIMANALE*\n\n' + t);
   };
 
@@ -38,7 +38,7 @@ export default function Home() {
       {piano.map((g, i) => (
         <div key={g.giorno} style={{ background: '#fff', padding: 14, borderRadius: 10, marginBottom: 12, boxShadow: '0 1px 3px #0001' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <h3 style={{ margin: 0, color: '#4f46e5' }}>{labelGiorno(i)}</h3>
+            <h3 style={{ margin: 0, color: '#4f46e5' }}>{g.giorno}</h3>
             <button onClick={() => { const n = rigeneraGiorno(piano, i); setPiano(n); salva(n); }} style={{ padding: '4px 10px', background: '#eef2ff', color: '#4f46e5', border: '1px solid #c7d2fe', borderRadius: 6, cursor: 'pointer' }}>🔄 Rigenera giorno</button>
           </div>
           {(['colazione', 'spuntino', 'pranzo', 'merenda', 'cena'] as const).map(k => {
