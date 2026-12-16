@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { creaSettimana, GiornoPiano } from '../lib/datiPiano';
+import { controllaPasto } from '../lib/controlloPiano';
 
 export default function Home() {
   const [piano, setPiano] = useState<GiornoPiano[]>([]);
@@ -24,8 +25,7 @@ export default function Home() {
 
   const wa = () => {
     const t = piano.map(g => '*' + g.giorno.toUpperCase() + '*\n• Col: ' + g.colazione + '\n• Spunt: ' + g.spuntino + '\n• Pranzo: ' + g.pranzo + '\n• Merenda: ' + g.merenda + '\n• Cena: ' + g.cena).join('\n\n');
-    const testo = '📅 *PIANO SETTIMANALE*\n\n' + t;
-    window.location.href = 'whatsapp://send?text=' + encodeURIComponent(testo);
+    window.location.href = 'whatsapp://send?text=' + encodeURIComponent('📅 *PIANO SETTIMANALE*\n\n' + t);
   };
 
   return (
@@ -38,12 +38,16 @@ export default function Home() {
       {piano.map((g, i) => (
         <div key={g.giorno} style={{ background: '#fff', padding: 14, borderRadius: 10, marginBottom: 12, boxShadow: '0 1px 3px #0001' }}>
           <h3 style={{ margin: '0 0 8px', color: '#4f46e5' }}>{g.giorno}</h3>
-          {(['colazione', 'spuntino', 'pranzo', 'merenda', 'cena'] as const).map(k => (
-            <div key={k} style={{ marginBottom: 6 }}>
-              <small style={{ textTransform: 'uppercase', color: '#64748b' }}>{k}</small>
-              <input value={g[k]} onChange={e => edit(i, k, e.target.value)} onBlur={() => salva(piano)} style={{ width: '100%', padding: 6, border: '1px solid #cbd5e1', borderRadius: 6 }} />
-            </div>
-          ))}
+          {(['colazione', 'spuntino', 'pranzo', 'merenda', 'cena'] as const).map(k => {
+            const alert = controllaPasto(g[k], k, piano);
+            return (
+              <div key={k} style={{ marginBottom: 6 }}>
+                <small style={{ textTransform: 'uppercase', color: '#64748b' }}>{k}</small>
+                <input value={g[k]} onChange={e => edit(i, k, e.target.value)} onBlur={() => salva(piano)} style={{ width: '100%', padding: 6, border: alert ? '2px solid #ef4444' : '1px solid #cbd5e1', borderRadius: 6 }} />
+                {alert && <div style={{ color: '#dc2626', fontSize: 12, marginTop: 2 }}>{alert}</div>}
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>
