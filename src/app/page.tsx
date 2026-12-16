@@ -24,8 +24,9 @@ export default function Home() {
 
   const wa = () => {
     const t = piano.map(g => '*' + g.giorno.toUpperCase() + '*\n• Col: ' + g.colazione + '\n• Spunt: ' + g.spuntino + '\n• Pranzo: ' + g.pranzo + '\n• Merenda: ' + g.merenda + '\n• Cena: ' + g.cena).join('\n\n');
-    const q = new URLSearchParams({ text: '📅 *PIANO SETTIMANALE*\n\n' + t });
-    window.open('https://whatsapp.com?' + q.toString(), '_blank');
+    const testo = '📅 *PIANO SETTIMANALE*\n\n' + t;
+    navigator.clipboard?.writeText(testo);
+    window.open('https://whatsapp.com?' + new URLSearchParams({ text: testo }).toString(), '_blank');
   };
 
   return (
