@@ -23,8 +23,9 @@ export default function Home() {
     setPiano(piano.map((g, idx) => (idx === i ? { ...g, [k]: v } : g)));
 
   const wa = () => {
-    const t = piano.map(g => `*${g.giorno.toUpperCase()}*\n• Col: ${g.colazione}\n• Spunt: ${g.spuntino}\n• Pranzo: ${g.pranzo}\n• Merenda: ${g.merenda}\n• Cena: ${g.cena}`).join('\n\n');
-    window.open(`https://wa.me{encodeURIComponent('📅 *PIANO SETTIMANALE*\n\n' + t)}`, '_blank');
+    const t = piano.map(g => '*' + g.giorno.toUpperCase() + '*\n• Col: ' + g.colazione + '\n• Spunt: ' + g.spuntino + '\n• Pranzo: ' + g.pranzo + '\n• Merenda: ' + g.merenda + '\n• Cena: ' + g.cena).join('\n\n');
+    const url = 'https://wa.me/?text=encodeURIComponent('📅 *PIANO SETTIMANALE*\n\n't);
+    window.open(url, '_blank');
   };
 
   return (
