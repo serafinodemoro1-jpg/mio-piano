@@ -5,9 +5,10 @@ export function controllaPasto(pasto: string, tipo: string, settimana: GiornoPia
   const t = pasto.toLowerCase();
   if (!t.trim()) return '⚠️ Pasto vuoto: inserisci gli alimenti previsti dal piano.';
   if (/fritt|pizz|merendin|alcol|vino|birra|bibit/.test(t))
-    return '⚠️ Alimento fuori piano: sostituisci con alimenti semplici previsti.';
+    return '⚠️ Alimento fuori piano: sostituisci con opzioni semplici previste.';
 
-  const extra = controllaExtra(t, tipo);
+  const tutto = settimana.map(g => (g.colazione + ' ' + g.pranzo + ' ' + g.cena).toLowerCase()).join(' | ');
+  const extra = controllaExtra(t, tipo, tutto);
   if (extra) return extra;
 
   if (tipo === 'pranzo' || tipo === 'cena') {
@@ -27,10 +28,8 @@ export function controllaPasto(pasto: string, tipo: string, settimana: GiornoPia
     if (!haCarbo) return '⚠️ Manca il carboidrato: aggiungi pasta, riso, cereali, patate o pane.';
     if (!haVerd) return '⚠️ Manca la verdura: aggiungi verdura cruda ad inizio pasto o cotta.';
     if (/ceci|lenticch|fagiol|pisell|fave|legum/.test(t) && !/limon|pomodor|peperon|aranc|vitamina c/.test(t))
-      return '⚠️ Con i legumi aggiungi una fonte di vitamina C (es. limone, pomodoro o peperoni).';
+      return '⚠️ Con i legumi aggiungi una fonte di vitamina C (limone, pomodoro o peperoni).';
   }
-  const tutto = settimana.map(g => (g.colazione + ' ' + g.pranzo + ' ' + g.cena).toLowerCase()).join(' ');
-  if (/bresaol|fesa|prosciutt|affettat|salum/.test(t) && (tutto.match(/bresaol|fesa|prosciutt|affettat|salum/g)?.length || 0) > 2)
-    return '⚠️ Limite affettati superato (max 2/settimana inclusa colazione).';
   return null;
 }
+
