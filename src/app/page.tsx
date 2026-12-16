@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { creaSettimana, rigeneraDaDomani, GiornoPiano } from '../lib/datiPiano';
+import { creaSettimana, rigeneraGiorno, GiornoPiano } from '../lib/datiPiano';
 import { controllaPasto } from '../lib/controlloPiano';
 
 export default function Home() {
@@ -31,14 +31,16 @@ export default function Home() {
   return (
     <div style={{ maxWidth: 900, margin: 'auto', padding: 16 }}>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16, alignItems: 'center' }}>
-        <button onClick={() => { const n = rigeneraDaDomani(piano); setPiano(n); salva(n); }} style={{ padding: '10px 14px', background: '#4f46e5', color: '#fff', border: 0, borderRadius: 8 }}>🔄 Genera da domani</button>
-        <button onClick={() => { const n = creaSettimana(); setPiano(n); salva(n); }} style={{ padding: '10px 14px', background: '#64748b', color: '#fff', border: 0, borderRadius: 8 }}>📅 Nuova settimana</button>
+        <button onClick={() => { const n = creaSettimana(); setPiano(n); salva(n); }} style={{ padding: '10px 14px', background: '#4f46e5', color: '#fff', border: 0, borderRadius: 8 }}>📅 Nuova settimana</button>
         <button onClick={wa} style={{ padding: '10px 14px', background: '#16a34a', color: '#fff', border: 0, borderRadius: 8 }}>📲 WhatsApp</button>
         <span>{msg}</span>
       </div>
       {piano.map((g, i) => (
         <div key={g.giorno} style={{ background: '#fff', padding: 14, borderRadius: 10, marginBottom: 12, boxShadow: '0 1px 3px #0001' }}>
-          <h3 style={{ margin: '0 0 8px', color: '#4f46e5' }}>{g.giorno}</h3>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <h3 style={{ margin: 0, color: '#4f46e5' }}>{g.giorno}</h3>
+            <button onClick={() => { const n = rigeneraGiorno(piano, i); setPiano(n); salva(n); }} style={{ padding: '4px 10px', background: '#eef2ff', color: '#4f46e5', border: '1px solid #c7d2fe', borderRadius: 6, cursor: 'pointer' }}>🔄 Rigenera giorno</button>
+          </div>
           {(['colazione', 'spuntino', 'pranzo', 'merenda', 'cena'] as const).map(k => {
             const alert = controllaPasto(g[k], k, piano);
             return (
