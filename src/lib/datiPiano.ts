@@ -15,11 +15,15 @@ const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 export function creaSettimana(): GiornoPiano[] {
   const p = [...PROT].sort(() => Math.random() - 0.5);
   return GIORNI.map((giorno, i) => ({
-    giorno,
-    colazione: COL[i],
-    spuntino: pick(SPU),
+    giorno, colazione: COL[i], spuntino: pick(SPU),
     pranzo: `${pick(CARBO)} + ${p[i * 2]} + ${pick(VERD)}`,
     merenda: pick(SPU),
     cena: `${pick(CARBO)} + ${p[i * 2 + 1]} + ${pick(VERD)}`,
   }));
+}
+
+export function rigeneraDaDomani(attuale: GiornoPiano[]): GiornoPiano[] {
+  const oggiIdx = (new Date().getDay() + 6) % 7; // 0 = Lunedì ... 6 = Domenica
+  const nuovi = creaSettimana();
+  return attuale.map((g, i) => (i > oggiIdx ? nuovi[i] : g));
 }
