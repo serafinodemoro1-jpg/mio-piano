@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { creaSettimana, GiornoPiano } from '../lib/datiPiano';
+import { creaSettimana, rigeneraDaDomani, GiornoPiano } from '../lib/datiPiano';
 import { controllaPasto } from '../lib/controlloPiano';
 
 export default function Home() {
@@ -31,7 +31,8 @@ export default function Home() {
   return (
     <div style={{ maxWidth: 900, margin: 'auto', padding: 16 }}>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16, alignItems: 'center' }}>
-        <button onClick={() => { const n = creaSettimana(); setPiano(n); salva(n); }} style={{ padding: '10px 14px', background: '#4f46e5', color: '#fff', border: 0, borderRadius: 8 }}>🔄 Genera</button>
+        <button onClick={() => { const n = rigeneraDaDomani(piano); setPiano(n); salva(n); }} style={{ padding: '10px 14px', background: '#4f46e5', color: '#fff', border: 0, borderRadius: 8 }}>🔄 Genera da domani</button>
+        <button onClick={() => { const n = creaSettimana(); setPiano(n); salva(n); }} style={{ padding: '10px 14px', background: '#64748b', color: '#fff', border: 0, borderRadius: 8 }}>📅 Nuova settimana</button>
         <button onClick={wa} style={{ padding: '10px 14px', background: '#16a34a', color: '#fff', border: 0, borderRadius: 8 }}>📲 WhatsApp</button>
         <span>{msg}</span>
       </div>
