@@ -17,13 +17,23 @@ export function creaSettimana(): GiornoPiano[] {
   return GIORNI.map((giorno, i) => ({
     giorno, colazione: COL[i], spuntino: pick(SPU),
     pranzo: `${pick(CARBO)} + ${p[i * 2]} + ${pick(VERD)}`,
-    merenda: pick(SPU),
-    cena: `${pick(CARBO)} + ${p[i * 2 + 1]} + ${pick(VERD)}`,
+    merenda: pick(SPU), cena: `${pick(CARBO)} + ${p[i * 2 + 1]} + ${pick(VERD)}`,
   }));
 }
 
-export function rigeneraDaDomani(attuale: GiornoPiano[]): GiornoPiano[] {
-  const oggiIdx = (new Date().getDay() + 6) % 7; // 0 = Lunedì ... 6 = Domenica
-  const nuovi = creaSettimana();
-  return attuale.map((g, i) => (i > oggiIdx ? nuovi[i] : g));
+export function rigeneraGiorno(attuale: GiornoPiano[], idx: number): GiornoPiano[] {
+  const altri = attuale.filter((_, i) => i !== idx).map(g => (g.colazione + ' ' + g.pranzo + ' ' + g.cena).toLowerCase()).join(' ');
+  const valide = PROT.filter(p => {
+    if (/manzo/.test(p) && (altri.match(/manzo|vitell|maial|rossa/g)?.length || 0) >= 1) return false;
+    if (/bresaola|fesa/.test(p) && (altri.match(/bresaola|fesa|prosciutt|affettat/g)?.length || 0) >= 2) return false;
+    if (/ricotta|formaggio/.test(p) && (altri.match(/ricotta|formagg|primo sale|feta|mozzarell/g)?.length || 0) >= 3) return false;
+    if (/tonno|sgombro/.test(p) && (altri.match(/tonno|sgombro/g)?.length || 0) >= 2) return false;
+    return true;
+  }).sort(() => Math.random() - 0.5);
+
+  return attuale.map((g, i) => i !== idx ? g : {
+    giorno: g.giorno, colazione: pick(COL), spuntino: pick(SPU),
+    pranzo: `${pick(CARBO)} + ${valide[0]} + ${pick(VERD)}`,
+    merenda: pick(SPU), cena: `${pick(CARBO)} + ${valide[1] || valide[0]} + ${pick(VERD)}`,
+  });
 }
