@@ -4,7 +4,7 @@ import { controllaExtra } from './controlloExtra';
 export function controllaPasto(pasto: string, tipo: string, settimana: GiornoPiano[]): string | null {
   const t = pasto.toLowerCase();
   if (!t.trim()) return '⚠️ Pasto vuoto: inserisci gli alimenti previsti dal piano.';
-  if (/fritt|pizz|merendin|alcol|vino|birra|bibit/.test(t))
+  if (/fritt[oai]|frittur|pizz|merendin|alcol|vino|birra|bibit/.test(t))
     return '⚠️ Alimento fuori piano: sostituisci con alimenti semplici previsti.';
 
   const extra = controllaExtra(t, tipo);
