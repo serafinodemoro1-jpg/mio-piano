@@ -9,9 +9,9 @@ export default function Home() {
   const [storico, setStorico] = useState<string[]>([]);
   const [msg, setMsg] = useState('Caricamento...');
 
-  const salva = async (dati: GiornoPiano[], k = sett) => { setMsg('Salvataggio...'); await fetch('/api/piano', { method: 'POST', body: JSON.stringify({ key: k, pasti: dati }) }); setMsg('✅ Salvato'); if (!storico.includes(k)) setStorico([k, ...storico]); };
+  const salva = async (dati: GiornoPiano[], k = sett) => { setMsg('Salvataggio...'); await fetch('/api/piano', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k, pasti: dati }) }); setMsg('✅ Salvato'); setStorico(s => Array.from(new Set([k, ...s]))); };
 
-  useEffect(() => { setMsg('Caricamento...'); fetch('/api/piano?sett=' + sett).then(r => r.json()).then(d => { const iniz = d.pasti?.length === 7 ? d.pasti : creaSettimana(); setPiano(iniz); setStorico(d.storico || []); if (!d.pasti) salva(iniz, sett); else setMsg('✅ Salvato'); }); }, [sett]);
+  useEffect(() => { setMsg('Caricamento...'); fetch('/api/piano?sett=' + sett + '&t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(d => { setStorico(d.storico || []); if (d.pasti?.length === 7) { setPiano(d.pasti); setMsg('✅ Salvato'); } else { const iniz = creaSettimana(); setPiano(iniz); salva(iniz, sett); } }); }, [sett]);
 
   const edit = (i: number, k: keyof GiornoPiano, v: string, saveNow = false) => { const up = piano.map((g, idx) => (idx === i ? { ...g, [k]: v } : g)); setPiano(up); if (saveNow) salva(up); };
   const wa = () => { const t = piano.map((g, i) => '*' + labelGiorno(sett, i).toUpperCase() + '*\n• Col: ' + g.colazione + '\n• Spunt: ' + g.spuntino + '\n• Pranzo: ' + g.pranzo + '\n• Merenda: ' + g.merenda + '\n• Cena: ' + g.cena).join('\n\n'); window.location.href = 'whatsapp://send?text=' + encodeURIComponent('📅 *PIANO SETTIMANALE*\n\n' + t); };
