@@ -13,8 +13,8 @@ export async function condividiPdf(piano: GiornoPiano[], sett: string) {
     head: [['', 'COLAZIONE', 'SPUNTINO', 'PRANZO', 'MERENDA', 'CENA']],
     body,
     theme: 'grid',
-    styles: { lineColor:, lineWidth: 0.4, textColor:, fontSize: 9, valign: 'middle' },
-    headStyles: { fillColor:, textColor:, fontStyle: 'bold' },
+    styles: { lineColor: 0, lineWidth: 0.4, textColor: 0, fontSize: 9, valign: 'middle' },
+    headStyles: { fillColor: 255, textColor: 0, fontStyle: 'bold' },
     didParseCell: (d) => { if (d.cell.text[0] === 'X') { d.cell.styles.halign = 'center'; d.cell.styles.fontStyle = 'bold'; d.cell.styles.fontSize = 13; } },
   });
 
