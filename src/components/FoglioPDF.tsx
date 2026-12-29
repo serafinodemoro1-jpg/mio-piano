@@ -1,4 +1,5 @@
 import { GiornoPiano, labelGiorno } from '../lib/datiPiano';
+import { condividiPdf } from '../lib/creaPdf';
 
 export default function FoglioPDF({ piano, sett, onClose }: { piano: GiornoPiano[]; sett: string; onClose: () => void }) {
   const cella = (v: string) => (v.trim().toLowerCase() === 'pasto libero' ? 'X' : v);
@@ -9,24 +10,14 @@ export default function FoglioPDF({ piano, sett, onClose }: { piano: GiornoPiano
 
   return (
     <div style={{ background: '#fff', padding: 16, borderRadius: 12 }}>
-      <style>{`@media print { .no-print { display: none !important; } body { background: #fff !important; } }`}</style>
-      <div className="no-print" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
-        <button onClick={() => window.print()} style={{ padding: '10px 14px', background: '#059669', color: '#fff', border: 0, borderRadius: 8, fontWeight: 600 }}>📄 Salva / Condividi PDF</button>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
+        <button onClick={() => condividiPdf(piano, sett)} style={{ padding: '10px 14px', background: '#059669', color: '#fff', border: 0, borderRadius: 8, fontWeight: 700 }}>📤 Condividi PDF su WhatsApp</button>
         <button onClick={promemoria} style={{ padding: '10px 14px', background: '#0284c7', color: '#fff', border: 0, borderRadius: 8 }}>⏰ Promemoria Dom 23:30</button>
         <button onClick={onClose} style={{ padding: '10px 14px', background: '#e2e8f0', border: 0, borderRadius: 8 }}>← Torna indietro</button>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, color: '#000' }}>
         <thead><tr>{['', 'COLAZIONE', 'SPUNTINO', 'PRANZO', 'MERENDA', 'CENA'].map(h => <th key={h} style={{ border: '1.5px solid #000', padding: 8, textAlign: 'left', fontWeight: 700 }}>{h}</th>)}</tr></thead>
-        <tbody>
-          {piano.map((g, i) => (
-            <tr key={g.giorno}>
-              <td style={{ border: '1.5px solid #000', padding: 8, fontWeight: 700, width: 110 }}>GIORNO<br />{labelGiorno(sett, i)}</td>
-              {(['colazione', 'spuntino', 'pranzo', 'merenda', 'cena'] as const).map(k => (
-                <td key={k} style={{ border: '1.5px solid #000', padding: 8, textAlign: cella(g[k]) === 'X' ? 'center' : 'left', fontWeight: cella(g[k]) === 'X' ? 700 : 400, fontSize: cella(g[k]) === 'X' ? 16 : 12 }}>{cella(g[k])}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
+        <tbody>{piano.map((g, i) => <tr key={g.giorno}><td style={{ border: '1.5px solid #000', padding: 8, fontWeight: 700, width: 110 }}>GIORNO<br />{labelGiorno(sett, i)}</td>{(['colazione', 'spuntino', 'pranzo', 'merenda', 'cena'] as const).map(k => <td key={k} style={{ border: '1.5px solid #000', padding: 8, textAlign: cella(g[k]) === 'X' ? 'center' : 'left', fontWeight: cella(g[k]) === 'X' ? 700 : 400 }}>{cella(g[k])}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
