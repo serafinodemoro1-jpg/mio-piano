@@ -2,10 +2,11 @@ import { GiornoPiano } from './datiPiano';
 import { controllaExtra } from './controlloExtra';
 
 export function controllaPasto(pasto: string, tipo: string, settimana: GiornoPiano[]): string | null {
-  const t = pasto.toLowerCase();
-  if (!t.trim()) return '⚠️ Pasto vuoto: scrivi cosa mangi.';
+  const t = pasto.toLowerCase().trim();
+  if (!t) return '⚠️ Pasto vuoto: scrivi cosa mangi.';
+  if (t === 'pasto libero') return null;
   if (/fritt[oai]|frittur|pizz|merendin|alcol|vino|birra|bibit/.test(t))
-    return '⚠️ Alimento fuori piano: sostituisci con opzioni semplici previste.';
+    return '⚠️ Alimento fuori piano: se è il tuo pasto libero scrivi "pasto libero".';
   const extra = controllaExtra(t, tipo);
   if (extra) return extra;
 
